@@ -1,0 +1,128 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url("{{ asset('images/backround.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.register-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100vh;
+    padding: 40px 80px;
+}
+
+/* Kiri */
+.left-side {
+    flex: 1;
+    padding-right: 40px;
+}
+
+.logo-img img {
+    max-width: 120px;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.title span {
+    color: #0056d2;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #6c757d;
+    margin: 15px 0 30px;
+}
+
+.illustration img {
+    max-width: 420px;
+    height: auto;
+}
+
+/* Kanan */
+.right-side {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-shape {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 500px;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.form-card {
+    position: relative;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 380px;
+    z-index: 2;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.btn-register {
+    background: #44afe0;
+    color: #fff;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    background: #2c2eb1;
+}
+
+.login-link {
+    color: #0056d2;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+    .register-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .left-side {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-right: 0;
+    }
+    .illustration img {
+        max-width: 300px;
+    }
+    .bg-shape {
+        display: none;
+    }
+}
