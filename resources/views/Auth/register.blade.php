@@ -35,27 +35,42 @@
                         <h3 class="text-center mb-3">Create Account</h3>
                         <p class="text-muted text-center">Register to manage your inventory easily</p>
 
-                        <form method="POST" action="{{ route('user.register') }}">
-                            @csrf
-                            <div class="mb-3">
-                                <input type="text" name="username" class="form-control" placeholder="Full Name" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="email" name="email" class="form-control" placeholder="Email / Phone" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="password" name="password" class="form-control" placeholder="Password" required>
-                            </div>
-                            <div class="mb-3">
-                                <input type="password" name="password_confirmation" class="form-control" placeholder="Confirm Password" required>
-                            </div>
+                       
+                            <form method="POST" action="{{ route('register.store') }}">
+    @csrf
 
-                            <button type="submit" class="btn btn-primary w-100">Register Account</button>
+   
+    
 
-                            <div class="text-center mt-3">
-                                Already have an account? <a href="{{ route('login') }}">Log In</a>
-                            </div>
-                        </form>
+    <!-- Username -->
+    <div class="mb-3">
+        <input type="text" name="username" class="form-control @error('username') is-invalid @enderror" 
+               placeholder="Username" value="{{ old('username') }}" required>
+        @error('username')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" 
+               placeholder="Password" required>
+        @error('password')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <!-- Konfirmasi Password -->
+    <div class="mb-3">
+        <input type="password" name="password_confirmation" class="form-control" 
+               placeholder="Confirm Password" required>
+    </div>
+
+    <!-- Status -->
+    
+    <button type="submit" class="btn btn-primary w-100">Register Account</button>
+</form>
+                        
                     </div>
                 </div>
             </div>

@@ -15,12 +15,11 @@
     </div>
 @endif
 
-<div class="card">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-hover">
+
+           <table class="table table-bordered">
                 <thead>
                     <tr>
+                        <th>No</th>
                         <th>Kode</th>
                         <th>Nama Barang</th>
                         <th>Spesifikasi</th>
@@ -31,6 +30,7 @@
                 <tbody>
                     @forelse($assets as $asset)
                     <tr>
+                        <td>{{ $asset->asset_id }}</td>
                         <td>{{ $asset->asset_code }}</td>
                         <td>{{ $asset->asset_name }}</td>
                         <td>{{ $asset->specs ?? '-' }}</td>
@@ -55,7 +55,5 @@
                     @endforelse
                 </tbody>
             </table>
-        </div>
-    </div>
-</div>
+      
 @endsection

@@ -3,31 +3,21 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, ...$roles): Response
+    public function handle($request, Closure $next, ...$roles)
     {
-        // Cek apakah user sudah login
-        if (!auth()->check()) {
-            return redirect()->route('login');
+        if (!Auth::check()) {
+            return redirect('/login');
         }
 
-        // Ambil role user
-        $userRole = auth()->user()->role?->role_name;
+        $user = Auth::user();
 
-        // Jika role tidak sesuai
-        if (!in_array($userRole, $roles)) {
-            // Redirect ke dashboard sesuai role
-            if ($userRole === 'admin') {
-                return redirect()->route('admin.dashboard');
-            } elseif ($userRole === 'operator') {
-                return redirect()->route('operator.dashboard');
-            } else {
-                return redirect()->route('pegawai.dashboard');
-            }
+        // Pastikan $user bukan null dan role-nya valid
+        if (!$user || !in_array($user->role, $roles)) { // 🔥 Gunakan ->role, BUKAN ['role']
+            abort(403, 'Akses ditolak.');
         }
 
         return $next($request);

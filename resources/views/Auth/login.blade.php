@@ -68,7 +68,7 @@
                             </div>
                         @endif
 
-                        <form method="POST" action="{{ route('login') }}">
+                        <form method="POST" action="">
                             @csrf
                             <div class="mb-3">
                                 <input
@@ -97,7 +97,7 @@
                             <button type="submit" class="btn btn-primary w-100">Login</button>
 
                             <div class="text-center mt-3">
-                                Belum punya akun? <a href="{{ route('employee.registration.form') }}">Daftar</a>
+                                Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
                             </div>
                         </form>
                     </div>

@@ -25,16 +25,6 @@
             position: relative;
             text-align: center;
         }
-        .image-text {
-            position: absolute;
-            top: 10%;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #0d6efd;
-            font-size: 1.3rem;
-            font-weight: 600;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-        }
     </style>
 </head>
 <body>
@@ -46,7 +36,6 @@
                 <!-- Bagian gambar -->
                 <div class="col-md-6 d-none d-md-block image-section">
                     <img src="{{ asset('images/p1.png') }}" alt="Illustration" class="img-fluid p-3">
-                    
                 </div>
 
                 <!-- Form Employee -->
@@ -60,7 +49,7 @@
                             <div class="alert alert-success">{{ session('success') }}</div>
                         @endif
 
-                        <form method="POST" action="{{ route('employee.registration.store') }}">
+                        <form method="POST" action="{{ route('employee.store') }}">
                             @csrf
                             <div class="mb-3">
                                 <input type="text" name="nip" class="form-control @error('nip') is-invalid @enderror" placeholder="NIP" value="{{ old('nip') }}" required>
@@ -78,7 +67,12 @@
                             </div>
 
                             <div class="mb-3">
-                                <input type="text" name="jabatan" class="form-control @error('jabatan') is-invalid @enderror" placeholder="Jabatan" value="{{ old('jabatan') }}" required>
+                                <input type="text" 
+                                name="jabatan" 
+                                class="form-control @error('jabatan') is-invalid @enderror"
+                                 placeholder="Jabatan" 
+                                 value="{{ old('jabatan') }}" 
+                                 required>
                                 @error('jabatan') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
 
@@ -91,7 +85,7 @@
                                 <select name="status" class="form-select @error('status') is-invalid @enderror" required>
                                     <option value="">-- Pilih Status --</option>
                                     <option value="aktif" {{ old('status') == 'aktif' ? 'selected' : '' }}>Aktif</option>
-                                    <option value="tidak aktif" {{ old('status') == 'tidak aktif' ? 'selected' : '' }}>Tidak Aktif</option>
+                                    <option value="non-aktif" {{ old('status') == 'tidak aktif' ? 'selected' : '' }}>Tidak Aktif</option>
                                 </select>
                                 @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
@@ -100,11 +94,10 @@
                         </form>
 
                         <div class="text-center mt-3">
-                            Sudah punya akun? <a href="{{ route('login') }}">Login di sini</a>
+                            Sudah punya akun? <a href="#">Login di sini</a>
                         </div>
                     </div>
                 </div>
-                
             </div>
         </div>
     </div>

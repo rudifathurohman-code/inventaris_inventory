@@ -2,7 +2,7 @@
     <div class="row g-4">
         <!-- Card: Verifikasi Peminjaman -->
         <div class="col-md-6 col-lg-4">
-            <a href="{{ route('operator.borrowings.index') }}" class="text-decoration-none">
+            <a href="#" class="text-decoration-none">
                 <div class="card dashboard-card">
                     <div class="card-body text-center">
                         <div class="icon-box bg-primary text-white">
@@ -20,7 +20,7 @@
 
         <!-- Card: Verifikasi Pengembalian -->
         <div class="col-md-6 col-lg-4">
-            <a href="{{ route('operator.returns.index') }}" class="text-decoration-none">
+            <a href="#" class="text-decoration-none">
                 <div class="card dashboard-card">
                     <div class="card-body text-center">
                         <div class="icon-box bg-success text-white">
@@ -38,7 +38,7 @@
 
         <!-- Card: History Peminjaman -->
         <div class="col-md-6 col-lg-4">
-            <a href="{{ route('operator.history.borrowings') }}" class="text-decoration-none">
+            <a href="#" class="text-decoration-none">
                 <div class="card dashboard-card">
                     <div class="card-body text-center">
                         <div class="icon-box bg-info text-white">
@@ -56,7 +56,7 @@
 
         <!-- Card: History Pengembalian -->
         <div class="col-md-6 col-lg-4">
-            <a href="{{ route('operator.history.returns') }}" class="text-decoration-none">
+            <a href="#" class="text-decoration-none">
                 <div class="card dashboard-card">
                     <div class="card-body text-center">
                         <div class="icon-box bg-warning text-dark">
@@ -74,7 +74,7 @@
 
         <!-- Card: Laporan Kerusakan -->
         <div class="col-md-6 col-lg-4">
-            <a href="{{ route('operator.damage-reports.index') }}" class="text-decoration-none">
+            <a href="3" class="text-decoration-none">
                 <div class="card dashboard-card">
                     <div class="card-body text-center">
                         <div class="icon-box bg-danger text-white">

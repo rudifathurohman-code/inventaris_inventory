@@ -1,133 +1,71 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ManageEmployeeController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Operator\DashboardController as OperatorDashboard;
 use App\Http\Controllers\AssetController;
-use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\EmployeeRegistrationController;
-use App\Http\Controllers\OperatorController;
-use App\Http\Controllers\PegawaiBorrowingController;
-use App\Http\Controllers\OperatorBorrowingController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\BorrowRequestController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Di file ini kita mendefinisikan semua route web aplikasi.
-| Ada route publik (login/register), dan route yang butuh autentikasi (role).
-|
-*/
-
-// ===============================
-// 🔹 ROUTE UTAMA (Redirect ke Login)
-// ===============================
+// Redirect root ke login
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// ======================
+// ADMIN: DASHBOARD
+// ======================
+Route::get('/admin/dashboard', [AdminDashboard::class, 'index'])->name('admin.dashboard');
 
-// ===============================
-// 🔹 AUTHENTICATION (LOGIN / REGISTER)
-// ===============================
+// ======================
+// ADMIN: ROLES
+// ======================
+Route::get('/admin/roles', [RoleController::class, 'index'])->name('admin.roles.index');
+Route::get('/admin/roles/create', [RoleController::class, 'create'])->name('admin.roles.create');
+Route::post('/admin/roles', [RoleController::class, 'store'])->name('admin.roles.store');
+Route::get('/admin/roles/{role}/edit', [RoleController::class, 'edit'])->name('admin.roles.edit');
+Route::put('/admin/roles/{role}', [RoleController::class, 'update'])->name('admin.roles.update');
+Route::delete('/admin/roles/{role}', [RoleController::class, 'destroy'])->name('admin.roles.destroy');
 
-// Register user biasa
-Route::get('/register', [App\Http\Controllers\Auth\UserRegisterController::class, 'showRegistrationForm'])
-    ->name('user.register.form');
-Route::post('/register', [App\Http\Controllers\Auth\UserRegisterController::class, 'register'])
-    ->name('user.register');
+// ======================
+// ADMIN: EMPLOYEES (Pegawai)
+// ======================
+Route::get('/admin/employees', [ManageEmployeeController::class, 'index'])->name('admin.employees.index');
+Route::get('/admin/employees/create', [ManageEmployeeController::class, 'create'])->name('admin.employees.create');
+Route::post('/admin/employees', [ManageEmployeeController::class, 'store'])->name('admin.employees.store');
+Route::get('/admin/employees/{employee}/edit', [ManageEmployeeController::class, 'edit'])->name('admin.employees.edit');
+Route::put('/admin/employees/{employee}', [ManageEmployeeController::class, 'update'])->name('admin.employees.update');
+Route::delete('/admin/employees/{employee}', [ManageEmployeeController::class, 'destroy'])->name('admin.employees.destroy');
 
-// Login & Logout
-Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])
-    ->name('login');
-Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login']);
-Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])
-    ->name('logout');
+// ======================
+// ADMIN: ASSETS
+// ======================
+Route::resource('admin/assets', AssetController::class)->names('admin.assets');
 
+// ======================
+// PEGAWAI: PENGAJUAN PEMINJAMAN (tanpa group, controller di root)
+// ======================
+Route::get('/pegawai/borrow/create', [BorrowRequestController::class, 'create'])->name('pegawai.borrow.create');
+Route::post('/pegawai/borrow', [BorrowRequestController::class, 'store'])->name('pegawai.borrow.store');
+Route::get('/pegawai/borrow', [BorrowRequestController::class, 'index'])->name('pegawai.borrow.index');
+Route::get('/pegawai/borrow/{req_id}', [BorrowRequestController::class, 'show'])->name('pegawai.borrow.show');
 
-// ===============================
-// 🔹 EMPLOYEE REGISTRATION (Sebelum Login)
-// ===============================
-Route::get('/employee-registration', [EmployeeRegistrationController::class, 'showForm'])
-    ->name('employee.registration.form');
-Route::post('/employee-registration', [EmployeeRegistrationController::class, 'store'])
-    ->name('employee.registration.store');
+// ======================
+// AUTH ROUTES
+// ======================
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+Route::get('/register', [RegisterController::class, 'create'])->name('register');
+Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
 
-// ===============================
-// 🔹 DASHBOARD & FITUR PER ROLE
-// ===============================
-Route::middleware(['auth'])->group(function () {
-
-    // =========================
-    // 🟢 ADMIN
-    // =========================
-    Route::middleware('role:admin')->group(function () {
-        Route::get('/admin/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('admin.dashboard');
-
-        // CRUD Assets
-        Route::resource('admin/assets', AssetController::class)
-            ->names('admin.assets');
-
-        // CRUD Employees
-        Route::resource('admin/employees', EmployeeController::class)
-            ->names('admin.employees');
-
-        // Operator Management
-        Route::get('/admin/operators', [OperatorController::class, 'index'])
-            ->name('admin.operators.index');
-    });
-
-
-    // =========================
-    // 🟣 OPERATOR
-    // =========================
-    Route::middleware('role:operator')->group(function () {
-        Route::get('/operator/dashboard', function () {
-            return view('operator.dashboard');
-        })->name('operator.dashboard');
-
-        // Borrowing Approval
-        Route::prefix('operator/borrowings')->name('operator.borrowings.')->group(function () {
-            Route::get('/', [OperatorBorrowingController::class, 'index'])->name('index');
-            Route::post('/{borrowRequest}/approve', [OperatorBorrowingController::class, 'approve'])->name('approve');
-            Route::post('/{borrowRequest}/reject', [OperatorBorrowingController::class, 'reject'])->name('reject');
-        });
-    });
-
-
-    // =========================
-    // 🔵 PEGAWAI
-    // =========================
-    Route::middleware('role:pegawai')->group(function () {
-        Route::get('/pegawai/dashboard', function () {
-            return view('pegawai.dashboard');
-        })->name('pegawai.dashboard');
-
-        // Borrowing Request
-        Route::prefix('pegawai/borrowings')->name('pegawai.borrowings.')->group(function () {
-            Route::get('/', [PegawaiBorrowingController::class, 'index'])->name('index');
-            Route::get('/create/{asset}', [PegawaiBorrowingController::class, 'create'])->name('create');
-            Route::post('/', [PegawaiBorrowingController::class, 'store'])->name('store');
-        });
-    });
-
-
-    // =========================
-    // 🔘 USER BIASA
-    // =========================
-    Route::middleware('role:user')->group(function () {
-        Route::get('/user/dashboard', function () {
-            return view('user.dashboard');
-        })->name('user.dashboard');
-    });
-
-
-    // =========================
-    // ⚙️ HALAMAN UMUM
-    // =========================
-    Route::get('/profile', function () {
-        return view('profile');
-    })->name('profile');
-});
+// ======================
+// DASHBOARD PER ROLE
+// ======================
+Route::get('/operator/dashboard', [OperatorDashboard::class, 'index'])->name('operator.dashboard');
+Route::get('/pegawai/dashboard', [PegawaiController::class, 'dashboard'])->name('pegawai.dashboard');

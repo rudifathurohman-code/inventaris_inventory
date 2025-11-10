@@ -8,11 +8,11 @@ class Role extends Model
 {
     protected $table = 'roles';
     protected $primaryKey = 'role_id';
-    public $timestamps = true;
 
-    protected $fillable = ['role_name'];
+    public $timestamps = false;
 
-    // Relasi: satu role punya banyak user
+    protected $fillable = ['role_name', 'desc']; // ← tambahkan 'desc'
+
     public function users()
     {
         return $this->hasMany(User::class, 'role_id', 'role_id');

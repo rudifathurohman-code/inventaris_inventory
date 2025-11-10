@@ -29,7 +29,7 @@
         @include('admin.components.content')
 
         <!-- Footer -->
-        @include('admin.components.footer')
+        
     </div>
 </div>
 
