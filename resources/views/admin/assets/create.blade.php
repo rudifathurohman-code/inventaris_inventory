@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h3>Tambah Barang</h3>
     <a href="{{ route('admin.assets.index') }}" class="btn btn-secondary">
-        <i class="fas fa-arrow-left"></i> Kembali
+        <i class="fas fa-arrow-left"></i> kebal
     </a>
 </div>
 
