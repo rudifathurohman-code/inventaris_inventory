@@ -10,6 +10,7 @@ use App\Http\Controllers\Operator\DashboardController as OperatorDashboard;
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\BorrowRequestController;
+use App\Http\Controllers\EmployeeController;
 
 // Redirect root ke login
 Route::get('/', function () {
@@ -63,6 +64,12 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
 Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+
+// Route untuk form data karyawan
+Route::get('/employee/create', [EmployeeController::class, 'create'])->name('employee.create');
+
+// Route untuk simpan data karyawan
+Route::post('/employee/store', [EmployeeController::class, 'store'])->name('employee.store');
 
 // ======================
 // DASHBOARD PER ROLE

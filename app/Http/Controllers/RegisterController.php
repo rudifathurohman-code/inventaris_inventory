@@ -29,7 +29,7 @@ class RegisterController extends Controller
 
         User::create([
             'employee_id' => $employeeId,
-            'role_id'     => 2, // default role: operator
+            'role_id'     => 3, // default role: operator
             'username'    => $request->username,
             'password'    => Hash::make($request->password),
            

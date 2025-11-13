@@ -31,9 +31,9 @@
     </a>
 
     <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="profileDropdown">
-        <li class="dropdown-item-text text-secondary small px-3">
-            Masuk sebagai <strong>{{ auth()->user()->username ?? 'User' }}</strong>
-        </li>
+    <li class="dropdown-item-text text-secondary small px-3">
+    Masuk sebagai <strong>{{ auth()->user()->role?->role_name ?? '—' }}</strong>
+</li>
         <li><hr class="dropdown-divider"></li>
 
         <li>
