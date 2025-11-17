@@ -8,9 +8,11 @@ use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Operator\DashboardController as OperatorDashboard;
 use App\Http\Controllers\AssetController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\BorrowRequestController;
+use App\Http\Controllers\UserController;
+
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\Pegawai\BorrowRequestController as PegawaiBorrowController;
+use App\Http\Controllers\Operator\BorrowRequestController as OperatorBorrowController;
 
 // Redirect root ke login
 Route::get('/', function () {
@@ -25,12 +27,7 @@ Route::get('/admin/dashboard', [AdminDashboard::class, 'index'])->name('admin.da
 // ======================
 // ADMIN: ROLES
 // ======================
-Route::get('/admin/roles', [RoleController::class, 'index'])->name('admin.roles.index');
-Route::get('/admin/roles/create', [RoleController::class, 'create'])->name('admin.roles.create');
-Route::post('/admin/roles', [RoleController::class, 'store'])->name('admin.roles.store');
-Route::get('/admin/roles/{role}/edit', [RoleController::class, 'edit'])->name('admin.roles.edit');
-Route::put('/admin/roles/{role}', [RoleController::class, 'update'])->name('admin.roles.update');
-Route::delete('/admin/roles/{role}', [RoleController::class, 'destroy'])->name('admin.roles.destroy');
+Route::resource('users', UserController::class)->names('admin.users');
 
 // ======================
 // ADMIN: EMPLOYEES (Pegawai)
@@ -50,10 +47,42 @@ Route::resource('admin/assets', AssetController::class)->names('admin.assets');
 // ======================
 // PEGAWAI: PENGAJUAN PEMINJAMAN (tanpa group, controller di root)
 // ======================
-Route::get('/pegawai/borrow/create', [BorrowRequestController::class, 'create'])->name('pegawai.borrow.create');
-Route::post('/pegawai/borrow', [BorrowRequestController::class, 'store'])->name('pegawai.borrow.store');
-Route::get('/pegawai/borrow', [BorrowRequestController::class, 'index'])->name('pegawai.borrow.index');
-Route::get('/pegawai/borrow/{req_id}', [BorrowRequestController::class, 'show'])->name('pegawai.borrow.show');
+// ======================
+// PEGAWAI: PENGAJUAN PEMINJAMAN (tanpa group)
+// ======================
+
+// Index: Daftar pengajuan pegawai
+Route::get('/pegawai/borrow-requests', [PegawaiBorrowController::class, 'index'])
+    ->name('pegawai.borrow-requests.index');
+
+// Create: Form ajukan peminjaman
+Route::get('/pegawai/borrow-requests/create', [PegawaiBorrowController::class, 'create'])
+    ->name('pegawai.borrow-requests.create');
+
+// Store: Simpan pengajuan
+Route::post('/pegawai/borrow-requests', [PegawaiBorrowController::class, 'store'])
+    ->name('pegawai.borrow-requests.store');
+
+// Hapus pengajuan (opsional, jika dibutuhkan)
+Route::delete('/pegawai/borrow-requests/{borrowRequest}', [PegawaiBorrowController::class, 'destroy'])
+    ->name('pegawai.borrow-requests.destroy');
+
+    // ======================
+// OPERATOR: VERIFIKASI PEMINJAMAN (tanpa group)
+// ======================
+
+// Index: Daftar pengajuan pending
+Route::get('/operator/borrow-requests', [OperatorBorrowController::class, 'index'])
+->name('operator.borrow-requests.index');
+
+// Verifikasi pengajuan
+Route::post('/operator/borrow-requests/{id}/verify', [OperatorBorrowController::class, 'verify'])
+->name('operator.borrow-requests.verify');
+
+// Tolak pengajuan
+Route::post('/operator/borrow-requests/{id}/reject', [OperatorBorrowController::class, 'reject'])
+->name('operator.borrow-requests.reject');
+
 
 // ======================
 // AUTH ROUTES

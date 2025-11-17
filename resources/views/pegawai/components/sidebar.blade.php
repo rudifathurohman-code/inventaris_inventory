@@ -63,11 +63,11 @@
             </a>
         </li>
         <li class="nav-item mb-2">
-             <a class="nav-link {{ request()->routeIs('pegawai.borrow.*') ? 'active' : '' }}" 
-       href="{{ route('pegawai.borrow.index') }}">
-                <i class="fas fa-box-open"></i> Peminjaman
-            </a>
-        </li>
+    <a class="nav-link {{ request()->routeIs('pegawai.borrow-requests.*') ? 'active' : '' }}" 
+       href="{{ route('pegawai.borrow-requests.index') }}">
+        <i class="fas fa-box-open"></i> Peminjaman
+    </a>
+</li>
         <li class="nav-item mb-2">
             <a class="nav-link" href="#">
                 <i class="fas fa-box-archive"></i> Pengembalian

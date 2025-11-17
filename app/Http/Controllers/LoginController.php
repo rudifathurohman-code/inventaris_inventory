@@ -26,15 +26,15 @@ class LoginController extends Controller
             $user = Auth::user();
 
             // ✅ Ambil nama role dari relasi role
-            $roleName = $user->role->role_name ?? null;
+            $roleName = $user->role->role_id ?? null;
 
             // ✅ Redirect manual berdasarkan role_name (tanpa middleware)
             switch ($roleName) {
-                case 'Admin':
+                case '1':
                     return redirect()->intended(route('admin.dashboard'));
-                case 'Operator':
+                case '2':
                     return redirect()->intended(route('operator.dashboard'));
-                case 'pegawai':
+                case '3':
                     return redirect()->intended(route('pegawai.dashboard'));
                 default:
                     // Jika role tidak dikenali

@@ -11,7 +11,7 @@ class Role extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['role_name', 'desc',]; // ← tambahkan 'desc'
+    protected $fillable = ['role_id','role_name', 'desc',]; // ← tambahkan 'desc'
 
     public function users()
     {

@@ -14,10 +14,11 @@ class User extends Authenticatable
      public $timestamps = true;
     protected $fillable = [
         'employee_id',
-           'role_id',
+        'role_id',
         'username',
         'password',
         'status',
+        
     ];
 
     protected $hidden = [

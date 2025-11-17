@@ -76,8 +76,8 @@
 
         <!-- Manajemen ROle -->
         <li class="nav-item mb-2">
-            <a class="nav-link {{ request()->routeIs('admin.roles.index') ? 'active' : '' }}" 
-               href="{{ route('admin.roles.index') }}">
+            <a class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" 
+               href="{{ route('admin.users.index') }}">
                 <i  class="fas fa-user-shield"></i> Manajemen Role
             </a>
         </li>
@@ -116,13 +116,6 @@
         </li>
 
         <!-- Logout -->
-        <li class="nav-item mt-5">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="btn btn-light w-100">
-                    <i class="fas fa-sign-out-alt me-2"></i> Logout
-                </button>
-            </form>
-        </li>
+      
     </ul>
 </div>
